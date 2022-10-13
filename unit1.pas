@@ -183,7 +183,7 @@ begin
    //if Form1.radiobutton1.Checked=true then k0:=1 Else k0:=0;
 end;
 
-procedure TForm1.Button1Click(Sender: TObject);
+procedure TForm1.Button1Click(Sender: TObject); // Rozrahunok
 label  mR;
 begin
 mR:ProgressBar1.Position:=0;
@@ -194,7 +194,7 @@ mR:ProgressBar1.Position:=0;
    R:=S/2;
    Lam:=R/L;
    Fi:=0;
-   For I:=0 To 72 Do
+   For I:=0 To 72 Do   // Rozrahunok ob`emiv
    Begin
      V[i]:=Vc+Vh*(1-cos(Fi*Pi/180)+Lam/4*(1-cos(2*Fi*Pi/180)))/2;
      Fi:=Fi+10;
@@ -204,7 +204,7 @@ mR:ProgressBar1.Position:=0;
    Fi:=0;
    For I:=0 To 72 Do
    Begin
-     Chart1LineSeries1.AddXY(Fi,v[i]*1000,floattostr(Fi));
+     Chart1LineSeries1.AddXY(Fi,v[i]*1000,floattostr(Fi));  // Stvorenna grafika ob`ema
      Fi:=Fi+10;
    end;
    M0:=1/Ov*(Ct/12+Ht/4-Ot/32);
