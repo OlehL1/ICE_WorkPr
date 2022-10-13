@@ -346,7 +346,7 @@ end;
 
 procedure TForm1.Button3Click(Sender: TObject);
 begin
-  Showmessage('Програму розроблено на кафедрі ДВЗ НТУ "ХПІ". 2019. Версія 0.1b');
+  Showmessage('Програму розроблено на кафедрі ДВЗ НТУ "ХПІ" Oleh Linkov. 2019. Версія 0.1b');
 end;
 
 procedure TForm1.Button4Click(Sender: TObject);
