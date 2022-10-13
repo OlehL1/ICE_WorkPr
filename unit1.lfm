@@ -1,0 +1,954 @@
+object Form1: TForm1
+  Left = 181
+  Height = 447
+  Top = 255
+  Width = 721
+  Caption = 'WP_2019_lite'
+  ClientHeight = 447
+  ClientWidth = 721
+  LCLVersion = '2.0.2.0'
+  object PageControl1: TPageControl
+    Left = 0
+    Height = 392
+    Top = 24
+    Width = 720
+    ActivePage = TabSheet1
+    TabIndex = 0
+    TabOrder = 0
+    object TabSheet1: TTabSheet
+      Caption = 'Похідні дані'
+      ClientHeight = 364
+      ClientWidth = 712
+      object RadioGroup1: TRadioGroup
+        Left = 0
+        Height = 77
+        Top = 0
+        Width = 105
+        AutoFill = True
+        Caption = 'Тип двигуна:'
+        ChildSizing.LeftRightSpacing = 6
+        ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+        ChildSizing.EnlargeVertical = crsHomogenousChildResize
+        ChildSizing.ShrinkHorizontal = crsScaleChilds
+        ChildSizing.ShrinkVertical = crsScaleChilds
+        ChildSizing.Layout = cclLeftToRightThenTopToBottom
+        ChildSizing.ControlsPerLine = 1
+        ClientHeight = 57
+        ClientWidth = 101
+        TabOrder = 0
+        object RadioButton1: TRadioButton
+          Left = 6
+          Height = 29
+          Top = 0
+          Width = 89
+          Caption = 'Бензиновий'
+          OnChange = RadioButton1Change
+          OnClick = RadioButton1Change
+          TabOrder = 0
+        end
+        object RadioButton2: TRadioButton
+          Left = 6
+          Height = 28
+          Top = 29
+          Width = 89
+          Caption = 'Дизельний'
+          Checked = True
+          TabOrder = 1
+          TabStop = True
+        end
+      end
+      object GroupBox1: TGroupBox
+        Left = 392
+        Height = 73
+        Top = 53
+        Width = 266
+        Caption = 'Склад сухого повітря:'
+        ClientHeight = 53
+        ClientWidth = 262
+        TabOrder = 1
+        object Label16: TLabel
+          Left = 21
+          Height = 15
+          Top = 3
+          Width = 39
+          Caption = 'Кисень'
+          ParentColor = False
+        end
+        object Label17: TLabel
+          Left = 21
+          Height = 15
+          Top = 32
+          Width = 25
+          Caption = 'Азот'
+          ParentColor = False
+        end
+        object Edit15: TEdit
+          Left = 96
+          Height = 23
+          Top = -5
+          Width = 64
+          TabOrder = 0
+          Text = '0,21'
+        end
+        object Edit16: TEdit
+          Left = 96
+          Height = 23
+          Top = 24
+          Width = 64
+          TabOrder = 1
+          Text = '0,79'
+        end
+      end
+      object GroupBox2: TGroupBox
+        Left = 392
+        Height = 90
+        Top = 128
+        Width = 304
+        Caption = 'Склад палива:'
+        ClientHeight = 70
+        ClientWidth = 300
+        TabOrder = 2
+        object Label18: TLabel
+          Left = 12
+          Height = 15
+          Top = 12
+          Width = 16
+          Caption = 'С='
+          ParentColor = False
+        end
+        object Label19: TLabel
+          Left = 96
+          Height = 15
+          Top = 12
+          Width = 17
+          Caption = 'H='
+          ParentColor = False
+        end
+        object Label20: TLabel
+          Left = 192
+          Height = 15
+          Top = 12
+          Width = 17
+          Caption = 'О='
+          ParentColor = False
+        end
+        object Label21: TLabel
+          Left = 0
+          Height = 15
+          Top = 49
+          Width = 24
+          Caption = 'Qn='
+          ParentColor = False
+        end
+        object Label22: TLabel
+          Left = 144
+          Height = 15
+          Top = 48
+          Width = 31
+          Caption = 'MUt='
+          ParentColor = False
+        end
+        object Edit17: TEdit
+          Left = 32
+          Height = 23
+          Top = 4
+          Width = 56
+          TabOrder = 0
+          Text = '0,870'
+        end
+        object Edit18: TEdit
+          Left = 120
+          Height = 23
+          Top = 4
+          Width = 57
+          TabOrder = 1
+          Text = '0,126'
+        end
+        object Edit19: TEdit
+          Left = 216
+          Height = 23
+          Top = 4
+          Width = 56
+          TabOrder = 2
+          Text = '0,004'
+        end
+        object Edit20: TEdit
+          Left = 32
+          Height = 23
+          Top = 41
+          Width = 56
+          TabOrder = 3
+          Text = '44000'
+        end
+        object Edit21: TEdit
+          Left = 183
+          Height = 23
+          Top = 41
+          Width = 56
+          TabOrder = 4
+          Text = '115'
+        end
+        object Label31: TLabel
+          Left = 91
+          Height = 15
+          Top = 49
+          Width = 39
+          Caption = 'кДж/кг'
+          ParentColor = False
+        end
+        object Label32: TLabel
+          Left = 240
+          Height = 15
+          Top = 48
+          Width = 51
+          Caption = 'кг/кмоль'
+          ParentColor = False
+        end
+      end
+      object GroupBox3: TGroupBox
+        Left = 392
+        Height = 49
+        Top = 0
+        Width = 265
+        Caption = 'Параметри навколишнього середовища:'
+        ClientHeight = 29
+        ClientWidth = 261
+        TabOrder = 3
+        object Label14: TLabel
+          Left = 8
+          Height = 15
+          Top = 8
+          Width = 21
+          Caption = 'P0='
+          ParentColor = False
+        end
+        object Label15: TLabel
+          Left = 144
+          Height = 15
+          Top = 8
+          Width = 21
+          Caption = 'T0='
+          ParentColor = False
+        end
+        object Label29: TLabel
+          Left = 104
+          Height = 15
+          Top = 8
+          Width = 26
+          Caption = 'МПа'
+          ParentColor = False
+        end
+        object Label30: TLabel
+          Left = 232
+          Height = 15
+          Top = 8
+          Width = 7
+          Caption = 'К'
+          ParentColor = False
+        end
+        object Edit13: TEdit
+          Left = 32
+          Height = 23
+          Top = 0
+          Width = 64
+          TabOrder = 0
+          Text = '0,1013'
+        end
+        object Edit14: TEdit
+          Left = 168
+          Height = 23
+          Top = 0
+          Width = 56
+          TabOrder = 1
+          Text = '293'
+        end
+      end
+      object GroupBox4: TGroupBox
+        Left = 0
+        Height = 144
+        Top = 88
+        Width = 185
+        Caption = 'Геометричні параметри:'
+        ClientHeight = 124
+        ClientWidth = 181
+        TabOrder = 4
+        object Label1: TLabel
+          Left = 10
+          Height = 15
+          Top = 8
+          Width = 16
+          Caption = 'D='
+          ParentColor = False
+        end
+        object Label2: TLabel
+          Left = 10
+          Height = 15
+          Top = 32
+          Width = 14
+          Caption = 'S='
+          ParentColor = False
+        end
+        object Label10: TLabel
+          Left = 10
+          Height = 15
+          Top = 56
+          Width = 14
+          Caption = 'L='
+          ParentColor = False
+        end
+        object Label3: TLabel
+          Left = 11
+          Height = 15
+          Top = 80
+          Width = 15
+          Caption = 'E='
+          Font.Style = [fsItalic]
+          ParentColor = False
+          ParentFont = False
+        end
+        object Label6: TLabel
+          Left = 11
+          Height = 15
+          Top = 104
+          Width = 13
+          Caption = 'z='
+          ParentColor = False
+        end
+        object Edit1: TEdit
+          Left = 32
+          Height = 23
+          Top = 0
+          Width = 64
+          TabOrder = 0
+          Text = '0,12'
+        end
+        object Edit2: TEdit
+          Left = 32
+          Height = 23
+          Top = 26
+          Width = 64
+          TabOrder = 1
+          Text = '0,14'
+        end
+        object Edit3: TEdit
+          Left = 32
+          Height = 23
+          Top = 48
+          Width = 64
+          TabOrder = 2
+          Text = '0,25'
+        end
+        object Edit4: TEdit
+          Left = 32
+          Height = 23
+          Top = 72
+          Width = 64
+          TabOrder = 3
+          Text = '15'
+        end
+        object Edit5: TEdit
+          Left = 32
+          Height = 23
+          Top = 96
+          Width = 64
+          TabOrder = 4
+          Text = '4'
+        end
+        object Label23: TLabel
+          Left = 111
+          Height = 15
+          Top = 8
+          Width = 9
+          Caption = 'м'
+          ParentColor = False
+        end
+        object Label24: TLabel
+          Left = 111
+          Height = 15
+          Top = 32
+          Width = 9
+          Caption = 'м'
+          ParentColor = False
+        end
+        object Label25: TLabel
+          Left = 111
+          Height = 15
+          Top = 55
+          Width = 9
+          Caption = 'м'
+          ParentColor = False
+        end
+      end
+      object GroupBox5: TGroupBox
+        Left = 192
+        Height = 192
+        Top = 88
+        Width = 185
+        Caption = 'Режимні параметри:'
+        ClientHeight = 172
+        ClientWidth = 181
+        TabOrder = 5
+        object Label4: TLabel
+          Left = 0
+          Height = 15
+          Top = 0
+          Width = 15
+          Caption = 'n='
+          ParentColor = False
+        end
+        object Label5: TLabel
+          Left = 0
+          Height = 15
+          Top = 24
+          Width = 23
+          Caption = 'Ne='
+          ParentColor = False
+        end
+        object Label8: TLabel
+          Left = 0
+          Height = 15
+          Top = 48
+          Width = 29
+          Caption = 'Alfa='
+          ParentColor = False
+        end
+        object Label9: TLabel
+          Left = 0
+          Height = 15
+          Top = 72
+          Width = 37
+          Caption = 'Dzeta='
+          ParentColor = False
+        end
+        object Label11: TLabel
+          Left = 0
+          Height = 15
+          Top = 96
+          Width = 25
+          Caption = 'LM='
+          ParentColor = False
+        end
+        object Label12: TLabel
+          Left = 0
+          Height = 15
+          Top = 120
+          Width = 24
+          Caption = 'RO='
+          ParentColor = False
+        end
+        object Label13: TLabel
+          Left = 0
+          Height = 15
+          Top = 144
+          Width = 21
+          Caption = 'Pk='
+          ParentColor = False
+        end
+        object Edit6: TEdit
+          Left = 40
+          Height = 23
+          Top = 0
+          Width = 64
+          TabOrder = 0
+          Text = '1800'
+        end
+        object Edit7: TEdit
+          Left = 40
+          Height = 23
+          Top = 24
+          Width = 64
+          TabOrder = 1
+          Text = '76'
+        end
+        object Edit8: TEdit
+          Left = 40
+          Height = 23
+          Top = 48
+          Width = 64
+          TabOrder = 2
+          Text = '1,9'
+        end
+        object Edit9: TEdit
+          Left = 40
+          Height = 23
+          Top = 72
+          Width = 64
+          TabOrder = 3
+          Text = '0,95'
+        end
+        object Edit10: TEdit
+          Left = 40
+          Height = 23
+          Top = 96
+          Width = 64
+          TabOrder = 4
+          Text = '1,6'
+        end
+        object Edit11: TEdit
+          Left = 40
+          Height = 23
+          Top = 120
+          Width = 64
+          TabOrder = 5
+          Text = '-'
+        end
+        object Edit12: TEdit
+          Left = 40
+          Height = 23
+          Top = 144
+          Width = 64
+          TabOrder = 6
+          Text = '0,17'
+          Visible = False
+        end
+        object Label26: TLabel
+          Left = 114
+          Height = 15
+          Top = 8
+          Width = 22
+          Caption = 'хв-1'
+          ParentColor = False
+        end
+        object Label27: TLabel
+          Left = 112
+          Height = 15
+          Top = 32
+          Width = 18
+          Caption = 'кВт'
+          ParentColor = False
+        end
+        object Label28: TLabel
+          Left = 114
+          Height = 15
+          Top = 152
+          Width = 26
+          Caption = 'МПа'
+          ParentColor = False
+        end
+      end
+      object Button1: TButton
+        Left = 572
+        Height = 25
+        Top = 320
+        Width = 124
+        Caption = 'РОЗРАХУНОК'
+        Font.Style = [fsBold, fsItalic]
+        OnClick = Button1Click
+        ParentFont = False
+        TabOrder = 6
+      end
+      object GroupBox6: TGroupBox
+        Left = 0
+        Height = 73
+        Top = 240
+        Width = 153
+        Caption = 'Втрати впуск та випуск:'
+        ClientHeight = 53
+        ClientWidth = 149
+        TabOrder = 7
+        object Label33: TLabel
+          Left = 0
+          Height = 15
+          Top = 8
+          Width = 28
+          Caption = 'DPs='
+          ParentColor = False
+        end
+        object Label34: TLabel
+          Left = 1
+          Height = 15
+          Top = 32
+          Width = 27
+          Caption = 'DPt='
+          ParentColor = False
+        end
+        object Edit22: TEdit
+          Left = 32
+          Height = 23
+          Top = 0
+          Width = 64
+          TabOrder = 0
+          Text = '0,004'
+        end
+        object Edit23: TEdit
+          Left = 32
+          Height = 23
+          Top = 24
+          Width = 64
+          TabOrder = 1
+          Text = '0,004'
+        end
+        object Label35: TLabel
+          Left = 104
+          Height = 15
+          Top = 8
+          Width = 26
+          Caption = 'МПа'
+          ParentColor = False
+        end
+        object Label36: TLabel
+          Left = 104
+          Height = 15
+          Top = 32
+          Width = 26
+          Caption = 'МПа'
+          ParentColor = False
+        end
+      end
+      object RadioGroup2: TRadioGroup
+        Left = 112
+        Height = 77
+        Top = 0
+        Width = 121
+        AutoFill = True
+        Caption = 'Наддув:'
+        ChildSizing.LeftRightSpacing = 6
+        ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+        ChildSizing.EnlargeVertical = crsHomogenousChildResize
+        ChildSizing.ShrinkHorizontal = crsScaleChilds
+        ChildSizing.ShrinkVertical = crsScaleChilds
+        ChildSizing.Layout = cclLeftToRightThenTopToBottom
+        ChildSizing.ControlsPerLine = 1
+        ClientHeight = 57
+        ClientWidth = 117
+        TabOrder = 8
+        object RadioButton3: TRadioButton
+          Left = 6
+          Height = 29
+          Top = 0
+          Width = 105
+          Caption = 'З наддувом'
+          OnChange = RadioButton3Change
+          TabOrder = 0
+        end
+        object RadioButton4: TRadioButton
+          Left = 6
+          Height = 28
+          Top = 29
+          Width = 105
+          Caption = 'Без наддува'
+          Checked = True
+          TabOrder = 1
+          TabStop = True
+        end
+      end
+      object GroupBox7: TGroupBox
+        Left = 240
+        Height = 78
+        Top = 0
+        Width = 128
+        Caption = 'Наддув:'
+        ClientHeight = 58
+        ClientWidth = 124
+        TabOrder = 9
+        Visible = False
+        object RadioButton5: TRadioButton
+          Left = 3
+          Height = 19
+          Top = 2
+          Width = 113
+          Caption = 'З охолодженням'
+          OnChange = RadioButton5Change
+          TabOrder = 0
+        end
+        object RadioButton6: TRadioButton
+          Left = 3
+          Height = 19
+          Top = 32
+          Width = 115
+          Caption = 'Без охолодження'
+          Checked = True
+          TabOrder = 1
+          TabStop = True
+        end
+      end
+      object ProgressBar1: TProgressBar
+        Left = 23
+        Height = 20
+        Top = 350
+        Width = 660
+        TabOrder = 10
+      end
+      object Edit24: TEdit
+        Left = 232
+        Height = 23
+        Top = 280
+        Width = 64
+        TabOrder = 11
+        Text = '1,37'
+      end
+      object Edit25: TEdit
+        Left = 232
+        Height = 23
+        Top = 304
+        Width = 64
+        TabOrder = 12
+        Text = '1,26'
+      end
+      object Label37: TLabel
+        Left = 192
+        Height = 15
+        Top = 288
+        Width = 21
+        Caption = 'nc='
+        ParentColor = False
+      end
+      object Label38: TLabel
+        Left = 193
+        Height = 15
+        Top = 312
+        Width = 22
+        Caption = 'np='
+        ParentColor = False
+      end
+      object Label39: TLabel
+        Left = 304
+        Height = 15
+        Top = 288
+        Width = 98
+        Caption = '- показник стиску'
+        ParentColor = False
+      end
+      object Label40: TLabel
+        Left = 304
+        Height = 15
+        Top = 312
+        Width = 132
+        Caption = '- показник розширення'
+        ParentColor = False
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = 'Графіки'
+      ClientHeight = 364
+      ClientWidth = 712
+      object PageControl2: TPageControl
+        Left = 0
+        Height = 352
+        Top = 8
+        Width = 712
+        ActivePage = TabSheet4
+        TabIndex = 1
+        TabOrder = 0
+        object TabSheet3: TTabSheet
+          Caption = 'Об''єм'
+          ClientHeight = 324
+          ClientWidth = 704
+          object Chart1: TChart
+            Left = 0
+            Height = 304
+            Top = 0
+            Width = 708
+            AxisList = <            
+              item
+                Marks.LabelBrush.Style = bsClear
+                Minors = <>
+                Title.LabelFont.Orientation = 900
+                Title.Visible = True
+                Title.Caption = 'V, л'
+                Title.LabelBrush.Style = bsClear
+              end            
+              item
+                Alignment = calBottom
+                Marks.LabelBrush.Style = bsClear
+                Minors = <>
+                Title.Visible = True
+                Title.Caption = 'Fi, град. ПКВ'
+                Title.LabelBrush.Style = bsClear
+              end>
+            Foot.Brush.Color = clBtnFace
+            Foot.Font.Color = clBlue
+            Title.Brush.Color = clBtnFace
+            Title.Font.Color = clBlue
+            Title.Text.Strings = (
+              'TAChart'
+            )
+            object Chart1LineSeries1: TLineSeries
+              Title = 'Поточний об''єм циліндру'
+            end
+          end
+        end
+        object TabSheet4: TTabSheet
+          Caption = 'Тиск розгорнуто'
+          ClientHeight = 324
+          ClientWidth = 704
+          object Chart2: TChart
+            Left = -1
+            Height = 304
+            Top = 0
+            Width = 705
+            AxisList = <            
+              item
+                Marks.LabelBrush.Style = bsClear
+                Minors = <>
+                Title.LabelFont.Orientation = 900
+                Title.Visible = True
+                Title.Caption = 'Р, МПа'
+                Title.LabelBrush.Style = bsClear
+              end            
+              item
+                Alignment = calBottom
+                Marks.LabelBrush.Style = bsClear
+                Minors = <>
+                Title.Visible = True
+                Title.Caption = 'Fi, град ПКВ'
+                Title.LabelBrush.Style = bsClear
+              end>
+            Foot.Brush.Color = clBtnFace
+            Foot.Font.Color = clBlue
+            Title.Brush.Color = clBtnFace
+            Title.Font.Color = clBlue
+            Title.Text.Strings = (
+              'TAChart'
+            )
+            object Chart2LineSeries1: TLineSeries
+            end
+          end
+        end
+        object TabSheet6: TTabSheet
+          Caption = 'Тиск P-V'
+          ClientHeight = 324
+          ClientWidth = 704
+          object Chart3: TChart
+            Left = 160
+            Height = 328
+            Top = 0
+            Width = 332
+            AxisList = <            
+              item
+                Marks.LabelBrush.Style = bsClear
+                Minors = <>
+                Title.LabelFont.Orientation = 900
+                Title.Visible = True
+                Title.Caption = 'P, МПа'
+                Title.LabelBrush.Style = bsClear
+              end            
+              item
+                Alignment = calBottom
+                Marks.LabelBrush.Style = bsClear
+                Minors = <>
+                Title.Visible = True
+                Title.Caption = 'V, м3'
+                Title.LabelBrush.Style = bsClear
+              end>
+            Foot.Brush.Color = clBtnFace
+            Foot.Font.Color = clBlue
+            Title.Brush.Color = clBtnFace
+            Title.Font.Color = clBlue
+            Title.Text.Strings = (
+              'TAChart'
+            )
+            object Chart3LineSeries1: TLineSeries
+            end
+          end
+        end
+      end
+    end
+    object TabSheet5: TTabSheet
+      Caption = 'Результати'
+      ClientHeight = 364
+      ClientWidth = 712
+      object Memo1: TMemo
+        Left = 8
+        Height = 328
+        Top = 8
+        Width = 699
+        ScrollBars = ssAutoBoth
+        TabOrder = 0
+      end
+      object Button4: TButton
+        Left = 560
+        Height = 25
+        Top = 336
+        Width = 136
+        Caption = 'Зберегти результати'
+        OnClick = Button4Click
+        TabOrder = 1
+      end
+      object Image1: TImage
+        Left = 392
+        Height = 50
+        Top = 320
+        Width = 104
+        Picture.Data = {
+          1754506F727461626C654E6574776F726B477261706869632605000089504E47
+          0D0A1A0A0000000D49484452000000640000003C08020000001F5D8899000000
+          017352474200AECE1CE90000000467414D410000B18F0BFC6105000000097048
+          597300000EC300000EC301C76FA864000004BB49444154785EED59BD6A564110
+          CD0B0A3E860F616B672FD88B6DB0146C6C14ABD888621144440C080109884D3C
+          38EBB2CECECF997B6FD2B8878384EF9BD99FB333B3B39F27D70B349658052CB1
+          0A586215B0C42A608955C012AB802556014BAC029658052CB10A58621570E362
+          7DF8F1E5C5C5DB871F4FEF9D3D3A39BD2BBCFFEE093E6C16FBF0EDE7A58C7FE7
+          F503191C133DFDFCB27D7D286E4AACB3CBF3C7E7CFBB3A33B1B766BA1590091A
+          A9613B5F7D7FDFEC32C852456BFC1B381E2CD6E5AF2B9CEAB8688F5862F3D904
+          28D543C9E4B3AF6F9AA90F44FD18EF9DEDEB098789C5CB04EE540A303739324D
+          732FF083903F462CAC2C3EE74E98E13C9BDB56603A35ECCC4F5717CD7A02A232
+          D01A2236BB09078815148E9128EA3DA0240C455F2C0EAB97CF493007D34C2760
+          0DB17BA0F22EB1D2C2014223944CA8D37CACB8C020ED3B02D8AD729F89F36BD6
+          FF22F58DAFD1ED62A54A4126754A70C187CA4CC85FF669B502CD8295262FD6D6
+          4C1D6C142B556ADE7CEC420617D4578E26315773F88B9D3125D822D6E14A0983
+          62D1819195D7CC59F75829D8C3A09986288BB54129C0CBBE9166EE282817936A
+          01B152A86E633D8D51162BDEB617CCCACC6470670BD254128E6112A42D1F501D
+          35B1BC464E1814C8D851E85D611D4C7882CDFA4F83E22501D3DFCF2888951EEC
+          5C563BF095329E39D79A11D8B9B237391E98292E3E648AA30956ACE094845E02
+          7630B5B9995A40B3A68C4DF667B0391D531603B062A579C494C9586EB0D95960
+          DA2B50A27B56160115043E094AACB4BB496BB3206D0B9BDD04268B41080A63BC
+          3DD5E769D493A0C44A5F7FE4DB38AD3BCD6E02EAB1B2340933C83AC76F1B6537
+          72B1D2B08A0BB34290CEC138640EE20A328BFAE68AAE908B958615998382A04E
+          7BAD039983A07787DC9258CC42FB05C42088534F2CF21E0CB8F312EC48C4628A
+          45F5DC947BA7B72533B34ABCA502CF140BA66918A1DC3BCD5B82EC4563CA2DB9
+          1F915864B168D634947BA729FAFE1C14622F6DC41D88C42217DAAC692877A177
+          F8CCA392E121991889452EB45973F00ABCF7B255667BB83FB822B1C8CADAAC39
+          784DBCB993B917DF436CA78DBB1591586A328FCD9A8379005E0E7A7DD34834A2
+          E993B3B3D4E5CC38402CBE75F0AE366F0FE95D2CFD307F0940D6EADD3DE256C5
+          3273D07BE5A477F1E8C8DF037B92F100B1F8FED8CC17CF3D8D17E5C82723BF60
+          8548ACF4552824DF86665805ED621A2C2AA14AB741F5D52188C462EA2BE8E5D1
+          082FA782DF7694A5A2D93791A70B326B9E118995FEE8DE99FE378959AA8390F4
+          DAB14EB3D540ACF1C9B8A178456201E4DC413601A57641103FE0BDDF270033D9
+          3D56F54AC4E2E73627C6519B4AE10CE27EDAF4EA8C2B4EDA708CC444F14A4624
+          6201FCDCB0ECF9089920B41998A952807219198495204D6145AC876C5673B1B0
+          31321919324AC5F71A1308A56414E2A483DB46908B05E0AC0ED18B8CF9A06041
+          85669481BCCA47628FCDD9012516804D966AC14CB21D03BC8255FD99A5AA577A
+          A7B3620936843708954B4DA072177ABFE1C4E0179C2A05D4C402A47293518662
+          CC2C4241A57C556B05F8C6CD2ABE658A035016AB031340352497CA1ACC8DF887
+          46EA39C203BED00BC4E069D12501C9B0AA71A9F81BD14ACA24D82ED67F882556
+          014BAC029658052CB1685C5FFF067701AAB9DFEA9C620000000049454E44AE42
+          6082
+        }
+        Visible = False
+      end
+    end
+  end
+  object Label7: TLabel
+    Left = 24
+    Height = 15
+    Top = 3
+    Width = 527
+    Caption = 'Розрахунок робочого процесу поршневого двигуна внутрішнього згоряння (спрощенний)'
+    Font.Style = [fsBold, fsItalic]
+    ParentColor = False
+    ParentFont = False
+  end
+  object Button2: TButton
+    Left = 576
+    Height = 25
+    Top = 416
+    Width = 123
+    Caption = 'ЗАВЕРШИТИ'
+    Color = clRed
+    Font.Color = clBlack
+    Font.Style = [fsBold, fsItalic]
+    OnClick = Button2Click
+    ParentFont = False
+    TabOrder = 1
+  end
+  object Button3: TButton
+    Left = 24
+    Height = 25
+    Top = 416
+    Width = 120
+    Caption = 'Про програму'
+    OnClick = Button3Click
+    TabOrder = 2
+  end
+end
