@@ -1,3 +1,3 @@
 # ICE_WorkPr
-// Rozrahunok robochogo procesu dviguna vnutrishniogo sgoryannya
-// Lubinskiy Oleg
+// Rozrahunok robochogo procesu dviguna vnutrishniogo sgoryannya     
+//Biruk Misha
