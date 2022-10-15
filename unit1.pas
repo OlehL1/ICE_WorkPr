@@ -196,7 +196,7 @@ mR:ProgressBar1.Position:=0;
    Fi:=0;
    For I:=0 To 72 Do   // Rozrahunok ob`emiv
    Begin
-     V[i]:=Vc+Vh*(1-cos(Fi*Pi/180)+Lam/4*(1-cos(2*Fi*Pi/180)))/2; //
+     V[i]:=Vc+Vh*(1-cos(Fi*Pi/180)+Lam/4*(1-cos(2*Fi*Pi/180)))/2; //Vidnosne peremishchennya porshnya
      Fi:=Fi+10;
      If Fi>360 Then Fi:=Fi-360;
    end;
