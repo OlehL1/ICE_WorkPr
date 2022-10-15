@@ -189,14 +189,14 @@ begin
 mR:ProgressBar1.Position:=0;
    k0:=0;
    Indat;
-   Vh:=Pi*D*D*S/4;
-   Vc:=Vh/(E-1);
-   R:=S/2;
-   Lam:=R/L;
+   Vh:=Pi*D*D*S/4; //Robochyy obʺyem tsylindra
+   Vc:=Vh/(E-1); //Obʺyem kamery stysku
+   R:=S/2;  //radius kryvoshypa
+   Lam:=R/L;  //povorot kolinchastoho vala
    Fi:=0;
    For I:=0 To 72 Do   // Rozrahunok ob`emiv
    Begin
-     V[i]:=Vc+Vh*(1-cos(Fi*Pi/180)+Lam/4*(1-cos(2*Fi*Pi/180)))/2;
+     V[i]:=Vc+Vh*(1-cos(Fi*Pi/180)+Lam/4*(1-cos(2*Fi*Pi/180)))/2; //Vidnosne peremishchennya porshnya
      Fi:=Fi+10;
      If Fi>360 Then Fi:=Fi-360;
    end;
@@ -207,19 +207,23 @@ mR:ProgressBar1.Position:=0;
      Chart1LineSeries1.AddXY(Fi,v[i]*1000,floattostr(Fi));  // Stvorenna grafika ob`ema
      Fi:=Fi+10;
    end;
-   M0:=1/Ov*(Ct/12+Ht/4-Ot/32);
+   M0:=1/Ov*(Ct/12+Ht/4-Ot/32); //Kharakterystyky horyuchoyi sumishi i produktu z·horyann
    if Form1.RadioButton1.Checked=true then M1:=Alfa*M0+1/MUt Else M1:=Alfa*M0;
    if Alfa<=1 Then M2R:=0 Else M2R:=0.21*M0*(Alfa-1);
    M2:=Ct/12+Ht/2+0.79*Alfa*M0+M2R;
-   Betta0:=M2/M1;
-   If Form1.RadioButton3.Checked=true Then Ps:=Pk-DPs Else Ps:=P0-DPs;
-   If Form1.RadioButton4.Checked=true Then Ts:=T0+15 Else
-       If Form1.RadioButton6.Checked=true Then Ts:=T0*pow((Pk/P0),((1.7-1)/1.7))
+   Betta0:=M2/M1; //Khimichnyy koefitsiyent
+   //Tysk svizhoho zaryadu pered vpusknymy klapanamy
+   If Form1.RadioButton3.Checked=true Then Ps:=Pk-DPs Else Ps:=P0-DPs; //dvyhuniv bez nadduvu i dlya dvyhuniv z nadduvom
+   //Temperatura svizhoho zaryadu pered vpusknymy klapanamy
+   If Form1.RadioButton4.Checked=true Then Ts:=T0+15 Else //dlya benzynovoho dvyhuna
+       If Form1.RadioButton6.Checked=true Then Ts:=T0*pow((Pk/P0),((1.7-1)/1.7)) //dlya dyzelya 
        Else Ts:=T0*pow((Pk/P0),((1.7-1)/1.7))-0.6*(T0*pow((Pk/P0),((1.7-1)/1.7))-T0);
-   If Form1.RadioButton4.Checked=true Then Pt:=P0+DPt Else
-     If Pk<=0.15 Then Pt:=0.95*Pk Else
-       If Pk<=0.25 Then Pt:=0.85*Pk Else
+       //Tysk haziv za vypusknymy klapanamy,
+   If Form1.RadioButton4.Checked=true Then Pt:=P0+DPt Else //dlya dvyhuna bez nadduvu
+     If Pk<=0.15 Then Pt:=0.95*Pk Else //dlya dvyhuna z nadduvom
+       If Pk<=0.25 Then Pt:=0.85*Pk Else 
          Pt:=0.78*Pk;
+	 //Pokaznyky protsesu napovnennya
    Pr:=1.15*Pt;
    If Form1.RadioButton1.Checked=true Then Tzal:=1100 Else Tzal:=800;
    Mzal:=(Pr*Vc*1e6)/(8314*Tzal);
