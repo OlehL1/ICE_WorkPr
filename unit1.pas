@@ -251,7 +251,7 @@ mR:ProgressBar1.Position:=0;
      C:=1/Betta*(Dzeta*Qn/((1+gamma)*M1)+(ac+bc/2*Tc)+Tc+8.314*LM*Tc)
    end;
    Tz:=(sqrt(A*A+2*bz*C)-A)/bz;
-   If Form1.RadioButton2.Checked=true Then RO:=(Betta*Tz)/(LM*Tc) Else LM:=(Betta*Tz)/(RO*Tc);
+   If Form1.RadioButton2.Checked=true Then RO:=(Betta*Tz)/(LM*Tc) Else LM:=(Betta*Tz)/(RO*Tc); //perevirka na dizel
    Pz:=LM*Pc;
    Vz:=RO*Vc;
    //rozshirennja
@@ -271,13 +271,13 @@ mR:ProgressBar1.Position:=0;
    Fi:=0;
    For I:=0 To 72 Do
    Begin
-     Chart2LineSeries1.AddXY(Fi,P[i],floattostr(Fi));
-     Chart3LineSeries1.AddXY(V[i], P[i], floattostr(V[i]));
+     Chart2LineSeries1.AddXY(Fi,P[i],floattostr(Fi)); //diagramma p vid cuta nahily
+     Chart3LineSeries1.AddXY(V[i], P[i], floattostr(V[i])); //diagrama zalejnosti p.v
      Fi:=Fi+10;
    end;
    //pokaznyky
    If Form1.RadioButton2.Checked=true Then Pind:=0.97*Pc/(E-1)*((1+LM)/2*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))) Else
-      Pind:=0.97*Pc/(E-1)*(LM*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1)))));
+      Pind:=0.97*Pc/(E-1)*(LM*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))); //perevirka na dizel
    Ni:=Pind*(Vh+Vc)*z*n*1000/(30*4);
    ettai:=8.314/Qn*Pind*Ts/ettav/Ps*M1;
    gi:=3600/(ettai*Qn);
@@ -292,7 +292,7 @@ mR:ProgressBar1.Position:=0;
    Pmp:=am+bm*Cm;
    ettam:=1-Pmp/Pind;
    If Form1.RadioButton1.Checked=true Then ettam:=0.82 Else
-     If Form1.RadioButton4.Checked=true Then ettam:=0.82 Else ettam:=0.86;
+     If Form1.RadioButton4.Checked=true Then ettam:=0.82 Else ettam:=0.86; //perevirka na nayavnist naduvu
    Pe:=Pind-Pmp;
    Ner:=Ni*ettam;
    ettae:=ettai*ettam;
@@ -304,7 +304,7 @@ mR:ProgressBar1.Position:=0;
    //If (Ner*100/Ne)<93 Then Begin
    // If Form1.RadioButton2.Checked=true Then LM:=LM-0.01 Else RO:=RO-0.01;
    // GoTo MR; End;
-   Memo1.Lines.Clear;
+   Memo1.Lines.Clear; //pokaz rezultativ
    Memo1.Lines.Add('M0='+FloatToStr(M0));
    Memo1.Lines.Add('M1='+FloatToStr(M1));
    Memo1.Lines.Add('M2='+FloatToStr(M2));
