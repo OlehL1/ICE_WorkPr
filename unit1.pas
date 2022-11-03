@@ -215,7 +215,7 @@ mR:ProgressBar1.Position:=0;
    //Tysk svizhoho zaryadu pered vpusknymy klapanamy
    If Form1.RadioButton3.Checked=true Then Ps:=Pk-DPs Else Ps:=P0-DPs; //dvyhuniv bez nadduvu i dlya dvyhuniv z nadduvom
    //Temperatura svizhoho zaryadu pered vpusknymy klapanamy
-   If Form1.RadioButton4.Checked=true Then Ts:=T0+15 Else //dlya benzynovoho dvyhuna
+   If Form1.RadioButton4.Checked=true Then Ts:=T0+17 Else //dlya benzynovoho dvyhuna
        If Form1.RadioButton6.Checked=true Then Ts:=T0*pow((Pk/P0),((1.7-1)/1.7)) //dlya dyzelya 
        Else Ts:=T0*pow((Pk/P0),((1.7-1)/1.7))-0.6*(T0*pow((Pk/P0),((1.7-1)/1.7))-T0);
        //Tysk haziv za vypusknymy klapanamy,
