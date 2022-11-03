@@ -367,9 +367,13 @@ begin
    writeln(F1,'Vc=',Vc:10:7,'m3');
    writeln(F1,'Vh=',Vh:10:7);
    writeln(F1,'Ps=',Ps:10:7,'МПа');
+   writeln(F1,'Ts=',Ts:10:7,'К');
    writeln(F1,'Pa=',Pa:10:7,'МПа');
    writeln(F1,'Pr=',Pr:10:7,'МПа');
+   writeln(F1,'Pt=',Pt:10:7,'МПа');
+   writeln(F1,'Ta=',Ta:10:7,'К');
    writeln(F1,'Pc=',Pc:10:7,'МПа');
+   writeln(F1,'Tc=',Tc:10:7,'К');
    writeln(F1,'Vz=',Vz:10:7,'м3');
    writeln(F1,'Pz=',Pz:10:7,'МПа');
    writeln(F1,'Tz=',Tz:10:7,'К');
