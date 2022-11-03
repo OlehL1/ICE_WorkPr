@@ -224,7 +224,7 @@ mR:ProgressBar1.Position:=0;
        If Pk<=0.25 Then Pt:=0.85*Pk Else 
          Pt:=0.78*Pk;
 	 //Pokaznyky protsesu napovnennya
-   Pr:=1.15*Pt;
+   Pr:=1.12*Pt;
    If Form1.RadioButton1.Checked=true Then Tzal:=1100 Else Tzal:=800;
    Mzal:=(Pr*Vc*1e6)/(8314*Tzal);
    If Form1.RadioButton3.Checked=true Then DTs:=10 Else DTs:=15;
