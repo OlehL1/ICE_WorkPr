@@ -224,12 +224,13 @@ mR:ProgressBar1.Position:=0;
        If Pk<=0.25 Then Pt:=0.85*Pk Else 
          Pt:=0.78*Pk;
 	 //Pokaznyky protsesu napovnennya
-   Pr:=1.12*Pt;
-   If Form1.RadioButton1.Checked=true Then Tzal:=1100 Else Tzal:=800;
+   Pr:=1.11*Pt;
+   If Form1.RadioButton1.Checked=true Then Tzal:=1200 Else Tzal:=800;
    Mzal:=(Pr*Vc*1e6)/(8314*Tzal);
    If Form1.RadioButton3.Checked=true Then DTs:=10 Else DTs:=15;
-   If n<=1200 Then Pa:=0.97*Ps Else Pa:=0.95*Ps;
-   ettav:=(E/(E-1))*(Ts/(Ts+DTs))*Pa/Ps*(1-1/E*pow((Pr/Pa),(1/1.4)));
+   If n<=1000 Then Pa:=0.97*Ps Else Pa:=0.95*Ps;
+   If Form1.RadioButton4.Checked=true Then ettav:=(E/(E-1))*(T0/(Ts+DTs))*Pa/P0*(1-1/E*pow((Pr/Pa),(1/1.4)))
+                                      Else ettav:=(E/(E-1))*(Ts/(Ts+DTs))*Pa/Ps*(1-1/E*pow((Pr/Pa),(1/1.4)));
    If Form1.RadioButton3.Checked=true Then Msm:=(ettav*Ps*Vh*1e6)/(Ts*8314)
                                       Else Msm:=(ettav*P0*Vh*1e6)/(T0*8314);
    gamma:=Mzal/Msm;
@@ -242,17 +243,17 @@ mR:ProgressBar1.Position:=0;
    Pc:=Pa*pow(E,nc);
    ProgressBar1.Position:=51;
    // zgorjannja
-   Betta:=(Betta0+gamma)/(1-gamma);
+   Betta:=(Betta0+gamma)/(1+gamma);
    If Form1.RadioButton1.Checked=true Then Begin
     ac:=17.5+4*alfa; bc:=0.0036+0.0025*alfa;    //benzin
     az:=17.5+4*alfa; bz:=0.0036+0.0025*alfa;
     A:=az+4.15*(RO-1)/RO;
-    C:=1/Betta*((Dzeta*(Qn-120000*(1-alfa)*M0))/((1+gamma)*M1)+(ac+bc/2*Tc)+Tc-4.15*(RO-1)*Tc)
+    C:=1/Betta*((Dzeta*(Qn-120000*(1-alfa)*M0))/((1+gamma)*M1)+(ac+bc/2*Tc)*Tc-4.15*(RO-1)*Tc)
    end Else Begin
      ac:=19.8; bc:=0.0042;         //diesel
      az:=19.8+1.63/alfa; bz:=0.0042+0.0018/alfa;
      A:=8.314+az;
-     C:=1/Betta*(Dzeta*Qn/((1+gamma)*M1)+(ac+bc/2*Tc)+Tc+8.314*LM*Tc)
+     C:=1/Betta*(Dzeta*Qn/((1+gamma)*M1)+(ac+bc/2*Tc)*Tc+8.314*LM*Tc)
    end;
    Tz:=(sqrt(A*A+2*bz*C)-A)/bz;
    If Form1.RadioButton2.Checked=true Then RO:=(Betta*Tz)/(LM*Tc) Else LM:=(Betta*Tz)/(RO*Tc); //perevirka na dizel
@@ -309,32 +310,44 @@ mR:ProgressBar1.Position:=0;
    // If Form1.RadioButton2.Checked=true Then LM:=LM-0.01 Else RO:=RO-0.01;
    // GoTo MR; End;
    Memo1.Lines.Clear; //pokaz rezultativ
+   Memo1.Lines.Add('Vc='+FloatToStr(Vc)+'m3   Vh='+FloatToStr(Vh)+'m3');
+   Memo1.Lines.Add('Va='+FloatToStr(Va)+'m3');
    Memo1.Lines.Add('M0='+FloatToStr(M0));
    Memo1.Lines.Add('M1='+FloatToStr(M1));
    Memo1.Lines.Add('M2='+FloatToStr(M2));
    Memo1.Lines.Add('Betta0='+FloatToStr(Betta0));
-   Memo1.Lines.Add('ettav='+FloatToStr(ettav));
-   Memo1.Lines.Add('Msm='+FloatToStr(Msm));
-   Memo1.Lines.Add('Lam='+FloatToStr(Lam));
-   Memo1.Lines.Add('Vc='+FloatToStr(Vc)+'m3   Vh='+FloatToStr(Vh)+'m3');
-   Memo1.Lines.Add('Vh='+FloatToStr(Vh));
    Memo1.Lines.Add('Ps='+FloatToStr(Ps)+'МПа');
    Memo1.Lines.Add('Ts='+FloatToStr(Ts)+'K');
-   Memo1.Lines.Add('Pa='+FloatToStr(Pa)+'МПа');
-   Memo1.Lines.Add('Ta='+FloatToStr(Ta)+'K');
+   Memo1.Lines.Add('Pt='+FloatToStr(Pt)+'K');
    Memo1.Lines.Add('Pr='+FloatToStr(Pr)+'МПа');
+   Memo1.Lines.Add('Mzal='+FloatToStr(Mzal));
+   Memo1.Lines.Add('Pa='+FloatToStr(Pa)+'МПа');
+   Memo1.Lines.Add('ettav='+FloatToStr(ettav));
+   Memo1.Lines.Add('Msm='+FloatToStr(Msm));
+   Memo1.Lines.Add('Gamma='+FloatToStr(Gamma));
+   Memo1.Lines.Add('Ma='+FloatToStr(Ma));
+   Memo1.Lines.Add('Ta='+FloatToStr(Ta)+'К');
    Memo1.Lines.Add('Pc='+FloatToStr(Pc)+'МПа');
    Memo1.Lines.Add('Tc='+FloatToStr(Tc)+'K');
-   Memo1.Lines.Add('Pt='+FloatToStr(Pt)+'K');
-   Memo1.Lines.Add('Vz='+FloatToStr(Vz)+'м3');
-   Memo1.Lines.Add('Pz='+FloatToStr(Pz)+'МПа');
+   Memo1.Lines.Add('Betta='+FloatToStr(Betta));
    Memo1.Lines.Add('Tz='+FloatToStr(Tz)+'К');
+   Memo1.Lines.Add('Ro='+FloatToStr(RO));
+   Memo1.Lines.Add('Lam='+FloatToStr(Lam));
+   Memo1.Lines.Add('Pz='+FloatToStr(Pz)+'МПа');
+   Memo1.Lines.Add('Vz='+FloatToStr(Vz)+'м3');
+   Memo1.Lines.Add('delta='+FloatToStr(delta));
+   Memo1.Lines.Add('Pb='+FloatToStr(Pb)+'МПа');
+   Memo1.Lines.Add('Tb='+FloatToStr(Tb)+'K');
+   Memo1.Lines.Add('_______________________');
    Memo1.Lines.Add('Pind='+FloatToStr(Pind)+'МПа');
    Memo1.Lines.Add('Ni='+FloatToStr(Ni)+'кВт');
    Memo1.Lines.Add('ettai='+FloatToStr(ettai));
    Memo1.Lines.Add('gi='+FloatToStr(gi)+'г/(кВт*год)');
+   Memo1.Lines.Add('Pmp='+FloatToStr(Pmp)+'МПа');
    Memo1.Lines.Add('ettam='+FloatToStr(ettam));
+   Memo1.Lines.Add('Pe='+FloatToStr(Pe)+'МПа');
    Memo1.Lines.Add('Ne='+FloatToStr(Ner)+'кВт');
+   Memo1.Lines.Add('ettae='+FloatToStr(ettae));
    Memo1.Lines.Add('ge='+FloatToStr(ge)+'г/(кВт*год)');
    Memo1.Lines.Add('Gpal='+FloatToStr(Gpal)+'г/год');
    Fi:=0;
@@ -354,39 +367,51 @@ end;
 
 procedure TForm1.Button3Click(Sender: TObject);
 begin
-  Showmessage('Програму розроблено на кафедрі ДВЗ НТУ "ХПІ" Oleh Linkov. 2019. Версія 0.1b');
+  Showmessage('Програму розроблено на кафедрі ДГЕУ (ДВЗ) НТУ "ХПІ" Oleh Linkov (c). 2019-23. Версія 0.1a');
 end;
 
 procedure TForm1.Button4Click(Sender: TObject);
 begin
   AssignFile(f1, 'RezRas.txt');
   rewrite(f1);
+   writeln(F1,'Vc=',Vc:10:7,'m3');
+   writeln(F1,'Vh=',Vh:10:7);
+   writeln(F1,'Va=',Va:10:7);
    writeln(F1,'M0=',M0:10:7);
    writeln(F1,'M1=',M1:10:7);
    writeln(F1,'M2=',M2:10:7);
    writeln(F1,'Betta0=',Betta0:10:7);
-   writeln(F1,'ettav=',ettav:10:7);
-   writeln(F1,'Msm=',Msm:10:7);
-   writeln(F1,'Lam=',Lam:10:7);
-   writeln(F1,'Vc=',Vc:10:7,'m3');
-   writeln(F1,'Vh=',Vh:10:7);
    writeln(F1,'Ps=',Ps:10:7,'МПа');
    writeln(F1,'Ts=',Ts:10:7,'К');
-   writeln(F1,'Pa=',Pa:10:7,'МПа');
-   writeln(F1,'Pr=',Pr:10:7,'МПа');
    writeln(F1,'Pt=',Pt:10:7,'МПа');
+   writeln(F1,'Pr=',Pr:10:7,'МПа');
+   writeln(F1,'Mzal=',Mzal:10:7);
+   writeln(F1,'Pa=',Pa:10:7,'МПа');
+   writeln(F1,'ettav=',ettav:10:7);
+   writeln(F1,'Msm=',Msm:10:7);
+   writeln(F1,'Gamma=',Gamma:10:7);
+   writeln(F1,'Ma=',Ma:10:7);
    writeln(F1,'Ta=',Ta:10:7,'К');
    writeln(F1,'Pc=',Pc:10:7,'МПа');
    writeln(F1,'Tc=',Tc:10:7,'К');
-   writeln(F1,'Vz=',Vz:10:7,'м3');
-   writeln(F1,'Pz=',Pz:10:7,'МПа');
+   writeln(F1,'Betta=',Betta:10:7);
    writeln(F1,'Tz=',Tz:10:7,'К');
+   writeln(F1,'Ro=',RO:10:7);
+   writeln(F1,'Lam=',Lam:10:7);
+   writeln(F1,'Pz=',Pz:10:7,'МПа');
+   writeln(F1,'Vz=',Vz:10:7,'м3');
+   writeln(F1,'Delta=',Delta:10:7);
+   writeln(F1,'Pb=',Pb:10:7,'МПа');
+   writeln(F1,'Tb=',Tb:10:7,'К');
    writeln(F1,'Pind=',Pind:10:7,'МПа');
    writeln(F1,'Ni=',Ni:10:7,'кВт');
    writeln(F1,'ettai=',ettai:10:7);
    writeln(F1,'gi=',gi:10:7,'г/(кВт*год)');
+   writeln(F1,'Pmp=',Pmp:10:7,'МПа');
    writeln(F1,'ettam=',ettam:10:7);
+   writeln(F1,'Pe=',Pe:10:7,'МПа');
    writeln(F1,'Ne=',Ner:10:7,'кВт');
+   writeln(F1,'ettae=',ettae:10:7);
    writeln(F1,'ge=',ge:10:7,'г/(кВт*год)');
    writeln(F1,'Gpal=',Gpal:10:7,'г/год');
    writeln(F1,' Fi       V            P');
