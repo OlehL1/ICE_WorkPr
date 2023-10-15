@@ -1,5 +1,3 @@
 # ICE_WorkPr
 // Rozrahunok robochogo procesu dviguna vnutrishniogo sgoryannya     
-//Biruk Misha
-//Lubinskiy Oleg
-//Abramenkov Andrey
+//Kaf EGPP NTU "KPI" Oleh Linkov 
