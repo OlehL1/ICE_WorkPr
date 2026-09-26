@@ -41,6 +41,7 @@ type
     Edit23: TEdit;
     Edit24: TEdit;
     Edit25: TEdit;
+    Edit26: TEdit;
     Edit3: TEdit;
     Edit4: TEdit;
     Edit5: TEdit;
@@ -91,6 +92,10 @@ type
     Label39: TLabel;
     Label4: TLabel;
     Label40: TLabel;
+    Label41: TLabel;
+    Label42: TLabel;
+    Label43: TLabel;
+    Label44: TLabel;
     Label5: TLabel;
     Label6: TLabel;
     Label7: TLabel;
@@ -135,12 +140,12 @@ var
   Vh, Vc, M0, M1, M2, M2R, Betta0, Pr, Tzal, Mzal, Pa, ettav, Msm, Va: Real;
   Ta, Pc, gamma, Ma, nc, Tc, Betta, Tz, Pz, Vz, A, C, ac, bc, az, bz: Real;
   delta, Vb, Pb, Tb, np, ettai, Pind, gi, Ni, am, bm, Pmp, Pe: Real;
-  ettam, ettae, Cm, ge, Gpal, Ner: Real;
+  ettam, ettae, Cm, ge, Gpal, Ner, Md, L0: Real;
   i, k0, k1, k2, Fi: Integer;
   V, P, T: Array [1..100] of Real;
   filename1: String;
   f1: TextFile;
-
+  CurrentDateTime: TDateTime;
 
 implementation
 
@@ -180,6 +185,7 @@ begin
    DPt:=StrToCurr(Form1.Edit23.Text);
    nc:=StrToCurr(Form1.Edit24.Text);
    np:=StrToCurr(Form1.Edit25.Text);
+   Md:=StrToCurr(Form1.Edit26.Text);
    //if Form1.radiobutton1.Checked=true then k0:=1 Else k0:=0;
 end;
 
@@ -212,6 +218,7 @@ mR:ProgressBar1.Position:=0;
    if Alfa<=1 Then M2R:=0 Else M2R:=0.21*M0*(Alfa-1);
    M2:=Ct/12+Ht/2+0.79*Alfa*M0+M2R;
    Betta0:=M2/M1; //Khimichnyy koefitsiyent
+   L0:=(8/3*Ct+8*Ht-Ot)/0.23;
    //Tysk svizhoho zaryadu pered vpusknymy klapanamy
    If Form1.RadioButton3.Checked=true Then Ps:=Pk-DPs Else Ps:=P0-DPs; //dvyhuniv bez nadduvu i dlya dvyhuniv z nadduvom
    //Temperatura svizhoho zaryadu pered vpusknymy klapanamy
@@ -281,10 +288,11 @@ mR:ProgressBar1.Position:=0;
      Fi:=Fi+10;
    end;
    //pokaznyky
-   If Form1.RadioButton2.Checked=true Then Pind:=0.97*Pc/(E-1)*((1+LM)/2*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))) Else
-      Pind:=0.97*Pc/(E-1)*(LM*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))); //perevirka na dizel
+   If Form1.RadioButton1.Checked=true Then Pind:=Md*Pc/(E-1)*((1+LM)/2*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))) Else
+      Pind:=Md*Pc/(E-1)*(LM*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))); //perevirka na dizel
    Ni:=Pind*(Vh+Vc)*z*n*1000/(30*4);
-   ettai:=8.314/Qn*Pind*Ts/ettav/Ps*M1;
+   //ettai:=8.314/Qn*Pind*Ts/ettav/Ps*M1;
+   ettai:=(alfa*L0*Pind*T0*0.287)/((Qn)*ettav*P0);
    gi:=3600/(ettai*Qn);
    If Form1.RadioButton1.Checked=true Then If S/D<1 Then Begin
     am:=0.039; bm:=0.0132; End Else Begin
@@ -310,6 +318,10 @@ mR:ProgressBar1.Position:=0;
    // If Form1.RadioButton2.Checked=true Then LM:=LM-0.01 Else RO:=RO-0.01;
    // GoTo MR; End;
    Memo1.Lines.Clear; //pokaz rezultativ
+   if Form1.RadioButton1.Checked=true then Memo1.Lines.Add('Бензиновий двигун') Else Memo1.Lines.Add('Дизельний двигун');
+   if Form1.RadioButton3.Checked=true then Memo1.Lines.Add('з наддувом') Else Memo1.Lines.Add('без наддуву');
+   if Form1.RadioButton5.Checked=true then Memo1.Lines.Add('з охолодженням наддувного повітря') Else Memo1.Lines.Add('без охолодження наддувного повітря');
+   Memo1.Lines.Add('D='+FloatToStr(D)+'m S='+FloatToStr(S)+'m');
    Memo1.Lines.Add('Vc='+FloatToStr(Vc)+'m3   Vh='+FloatToStr(Vh)+'m3');
    Memo1.Lines.Add('Va='+FloatToStr(Va)+'m3');
    Memo1.Lines.Add('M0='+FloatToStr(M0));
@@ -350,6 +362,7 @@ mR:ProgressBar1.Position:=0;
    Memo1.Lines.Add('ettae='+FloatToStr(ettae));
    Memo1.Lines.Add('ge='+FloatToStr(ge)+'г/(кВт*год)');
    Memo1.Lines.Add('Gpal='+FloatToStr(Gpal)+'г/год');
+   Memo1.Lines.Add('L0='+FloatToStr(L0)+' ');
    Fi:=0;
    Memo1.Lines.Add(' Fi       V                             P');
    For I:=0 To 72 Do Begin
@@ -374,6 +387,12 @@ procedure TForm1.Button4Click(Sender: TObject);
 begin
   AssignFile(f1, 'RezRas.txt');
   rewrite(f1);
+  CurrentDateTime := Now;
+   writeln(F1,DateTimeToStr(CurrentDateTime));
+   if Form1.RadioButton1.Checked=true then writeln(F1,'Бензиновий двигун') Else writeln(F1,'Дизельний двигун');
+   if Form1.RadioButton3.Checked=true then writeln(F1,'з наддувом') Else writeln(F1,'без наддуву');
+   if Form1.RadioButton5.Checked=true then writeln(F1,'з охолодженням наддувного повітря') Else writeln(F1,'без охолодження наддувного повітря');
+   writeln(F1,'D=',D:10:7,'m  S=',S:10:7);
    writeln(F1,'Vc=',Vc:10:7,'m3');
    writeln(F1,'Vh=',Vh:10:7);
    writeln(F1,'Va=',Va:10:7);
