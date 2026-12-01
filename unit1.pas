@@ -23,6 +23,8 @@ type
     Chart2LineSeries1: TLineSeries;
     Chart3: TChart;
     Chart3LineSeries1: TLineSeries;
+    Chart4: TChart;
+    Chart4LineSeries1: TLineSeries;
     Edit1: TEdit;
     Edit10: TEdit;
     Edit11: TEdit;
@@ -119,6 +121,7 @@ type
     TabSheet4: TTabSheet;
     TabSheet5: TTabSheet;
     TabSheet6: TTabSheet;
+    TabSheet7: TTabSheet;
     procedure Button1Click(Sender: TObject);
     procedure Button2Click(Sender: TObject);
     procedure Button3Click(Sender: TObject);
@@ -141,8 +144,9 @@ var
   Ta, Pc, gamma, Ma, nc, Tc, Betta, Tz, Pz, Vz, A, C, ac, bc, az, bz: Real;
   delta, Vb, Pb, Tb, np, ettai, Pind, gi, Ni, am, bm, Pmp, Pe: Real;
   ettam, ettae, Cm, ge, Gpal, Ner, Md, L0: Real;
+  Rgas, mGas, Work, PiDiag, mFuelCycle, Li: Real;
   i, k0, k1, k2, Fi: Integer;
-  V, P, T: Array [1..100] of Real;
+  V, P, T, T1: Array [0..100] of Real;
   filename1: String;
   f1: TextFile;
   CurrentDateTime: TDateTime;
@@ -278,6 +282,44 @@ mR:ProgressBar1.Position:=0;
    P[37]:=Pz;
    For I:=38 To 54 Do P[i]:=Pz/pow((v[i]/Vz),np);
    For I:=55 To 72 Do P[i]:=Pr;
+
+   //Temp
+   Rgas:=287.0;      // Дж/(кг·К)
+   mGas:=Pa*1e6*Va/(Rgas*Ta);
+   for I := 0 to 72 do
+   begin
+   T1[I] := (P[I] * 1E6 * V[I]) / (mGas * Rgas);
+   end;
+   for I:=0 to 18 do
+   T[I] := Ta;
+
+   for I:=19 to 35 do
+   T[I] := Ta * Pow(Va/V[I], nc-1);
+
+   T[36] := Tc;
+   T[37] := Tz;
+
+   for I:=38 to 54 do
+   T[I] := Tz / Pow(V[I]/Vz, np-1);
+
+   for I:=55 to 72 do
+   begin
+   T[I] := Tb -(Tb-Ta)*(I-54)/(72-54);
+   end;
+
+   //Перевірка Рі
+   Work := 0;
+
+for i := 0 to 71 do
+  Work := Work +
+          (P[i]+P[i+1])/2 *
+          (V[i+1]-V[i]);
+
+Work := Work * 1e6; // Дж
+
+PiDiag := Work / Vh / 1e6; // МПа
+
+   //Graphic
    Chart2LineSeries1.Clear;
    Chart3LineSeries1.Clear;
    Fi:=0;
@@ -287,12 +329,30 @@ mR:ProgressBar1.Position:=0;
      Chart3LineSeries1.AddXY(V[i], P[i], floattostr(V[i])); //diagrama zalejnosti p.v
      Fi:=Fi+10;
    end;
+   Chart4LineSeries1.Clear;
+   //Chart4LineSeries2.Clear;
+
+   Fi:=0;
+   for I:=0 to 72 do
+   begin
+   Chart4LineSeries1.AddXY(Fi,T[I]);
+   //Chart4LineSeries2.AddXY(Fi,T1[I]);
+   Fi:=Fi+10;
+   end;
+
    //pokaznyky
-   If Form1.RadioButton1.Checked=true Then Pind:=Md*Pc/(E-1)*((1+LM)/2*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))) Else
-      Pind:=Md*Pc/(E-1)*(LM*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))); //perevirka na dizel
-   Ni:=Pind*(Vh+Vc)*z*n*1000/(30*4);
+   //If Form1.RadioButton1.Checked=true Then Pind:=Md*Pc/(E-1)*((1+LM)/2*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))) Else
+   //   Pind:=Md*Pc/(E-1)*(LM*(RO-1)+LM*RO/(np-1)*(1-1/(pow(delta,(np-1))))-1/(nc-1)*(1-1/(pow(E,(nc-1))))); //perevirka na dizel
+
+   Li := PiDiag * 1e6 * Vh;   // Дж/цикл
+
+   mFuelCycle := Msm / M1;    // кг/цикл
+
+   ettai := Li / (mFuelCycle * Qn * 1000);
+
+   Ni:=PiDiag*(Vh+Vc)*z*n*1000/(30*4);
    //ettai:=8.314/Qn*Pind*Ts/ettav/Ps*M1;
-   ettai:=(alfa*L0*Pind*T0*0.287)/((Qn)*ettav*P0);
+   //ettai:=(alfa*L0*Pind*Ta*0.287)/((Qn)*ettav*Pa);
    gi:=3600/(ettai*Qn);
    If Form1.RadioButton1.Checked=true Then If S/D<1 Then Begin
     am:=0.039; bm:=0.0132; End Else Begin
@@ -303,10 +363,10 @@ mR:ProgressBar1.Position:=0;
     end;
    Cm:=S*n/30;
    Pmp:=am+bm*Cm;
-   ettam:=1-Pmp/Pind;
-   If Form1.RadioButton1.Checked=true Then ettam:=0.82 Else
-     If Form1.RadioButton4.Checked=true Then ettam:=0.82 Else ettam:=0.86; //perevirka na nayavnist naduvu
-   Pe:=Pind-Pmp;
+   ettam:=1-Pmp/PiDiag;
+   //If Form1.RadioButton1.Checked=true Then ettam:=0.82 Else
+     //If Form1.RadioButton4.Checked=true Then ettam:=0.82 Else ettam:=0.86; //perevirka na nayavnist naduvu
+   Pe:=PiDiag-Pmp;
    Ner:=Ni*ettam;
    ettae:=ettai*ettam;
    ge:=gi/ettam;
@@ -351,22 +411,23 @@ mR:ProgressBar1.Position:=0;
    Memo1.Lines.Add('Pb='+FloatToStr(Pb)+'МПа');
    Memo1.Lines.Add('Tb='+FloatToStr(Tb)+'K');
    Memo1.Lines.Add('_______________________');
-   Memo1.Lines.Add('Pind='+FloatToStr(Pind)+'МПа');
+   //Memo1.Lines.Add('Pind='+FloatToStr(Pind)+'МПа');
+   Memo1.Lines.Add('PiDiag='+FloatToStr(PiDiag)+'МПа');
    Memo1.Lines.Add('Ni='+FloatToStr(Ni)+'кВт');
    Memo1.Lines.Add('ettai='+FloatToStr(ettai));
-   Memo1.Lines.Add('gi='+FloatToStr(gi)+'г/(кВт*год)');
+   Memo1.Lines.Add('gi='+FloatToStr(gi)+'кг/(кВт*год)');
    Memo1.Lines.Add('Pmp='+FloatToStr(Pmp)+'МПа');
    Memo1.Lines.Add('ettam='+FloatToStr(ettam));
    Memo1.Lines.Add('Pe='+FloatToStr(Pe)+'МПа');
    Memo1.Lines.Add('Ne='+FloatToStr(Ner)+'кВт');
    Memo1.Lines.Add('ettae='+FloatToStr(ettae));
-   Memo1.Lines.Add('ge='+FloatToStr(ge)+'г/(кВт*год)');
-   Memo1.Lines.Add('Gpal='+FloatToStr(Gpal)+'г/год');
+   Memo1.Lines.Add('ge='+FloatToStr(ge)+'кг/(кВт*год)');
+   Memo1.Lines.Add('Gpal='+FloatToStr(Gpal)+'кг/год');
    Memo1.Lines.Add('L0='+FloatToStr(L0)+' ');
    Fi:=0;
-   Memo1.Lines.Add(' Fi       V                             P');
+   Memo1.Lines.Add(' Fi       V                             P            T  ');
    For I:=0 To 72 Do Begin
-     Memo1.Lines.Add(FloatToStr(Fi)+'  '+FloatToStr(V[i])+'  '+FloatToStr(P[i]));
+     Memo1.Lines.Add(FloatToStr(Fi)+'  '+FloatToStr(V[i])+'  '+FloatToStr(P[i])+'  '+FloatToStr(T[i]));
      Fi:=Fi+10;
    end;
    ProgressBar1.Position:=100;
@@ -380,7 +441,7 @@ end;
 
 procedure TForm1.Button3Click(Sender: TObject);
 begin
-  Showmessage('Програму розроблено на кафедрі ДГЕУ (ДВЗ) НТУ "ХПІ" Oleh Linkov (c). 2019-23. Версія 0.1a');
+  Showmessage('Програму розроблено на кафедрі ДГЕУ (ДВЗ) НТУ "ХПІ" Oleh Linkov (c). 2019-26. Версія 1.1');
 end;
 
 procedure TForm1.Button4Click(Sender: TObject);
@@ -433,10 +494,10 @@ begin
    writeln(F1,'ettae=',ettae:10:7);
    writeln(F1,'ge=',ge:10:7,'г/(кВт*год)');
    writeln(F1,'Gpal=',Gpal:10:7,'г/год');
-   writeln(F1,' Fi       V            P');
+   writeln(F1,' Fi       V            P           T');
    Fi:=0;
    For I:=0 To 72 Do Begin
-     writeln(F1,Fi:5,'  ',V[i]:10:7,'  ',P[i]:8:5);
+     writeln(F1,Fi:5,'  ',V[i]:10:7,'  ',P[i]:8:5,'  ',T[i]:8:2);
      Fi:=Fi+10;
    end;
    Form1.Image1.Visible:=True;
@@ -479,7 +540,7 @@ begin
     Form1.Edit7.Text:='76';
     Form1.Edit8.Text:='1,9';
     Form1.Edit9.Text:='0,95';
-    Form1.Edit10.Text:='1,6';
+    Form1.Edit10.Text:='2,0';
     Form1.Edit11.Text:='-';
     Form1.Edit17.Text:='0,870';
     Form1.Edit18.Text:='0,126';
