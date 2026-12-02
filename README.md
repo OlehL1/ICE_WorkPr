@@ -1,4 +1,4 @@
 # ICE_WorkPr
-// Rozrahunok robochogo procesu dviguna vnutrishniogo sgoryannya     
+// Thermodynamic cycle calculation of a piston ICE (розрахунок термодинамічного циклу поршневого ДВЗ). 
 
-Engines and Hybrid Power Plants Department NTU"KhPI"
+Engines and Hybrid Power Plants Department NTU"KhPI". Oleh LINKOV
